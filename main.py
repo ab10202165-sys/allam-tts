@@ -16,8 +16,18 @@ app.add_middleware(
 VOICES = {
     "hamed": "ar-SA-HamedNeural",
     "zariyah": "ar-SA-ZariyahNeural",
-    "ar-SA-HamedNeural": "ar-SA-HamedNeural",
-    "ar-SA-ZariyahNeural": "ar-SA-ZariyahNeural",
+    "ismael": "ar-DZ-IsmaelNeural",
+    "amina": "ar-DZ-AminaNeural",
+    "hamdan": "ar-AE-HamdanNeural",
+    "fatima": "ar-AE-FatimaNeural",
+    "shakir": "ar-EG-ShakirNeural",
+    "salma": "ar-EG-SalmaNeural",
+    "taim": "ar-JO-TaimNeural",
+    "sana": "ar-JO-SanaNeural",
+    "fahed": "ar-KW-FahedNeural",
+    "noura": "ar-KW-NouraNeural",
+    "laith": "ar-SY-LaithNeural",
+    "bassel": "ar-IQ-BasselNeural",
 }
 
 @app.get("/")
@@ -29,7 +39,8 @@ async def tts(
     text: str = Query(..., min_length=1, max_length=600),
     voice: str = Query("ar-SA-HamedNeural"),
 ):
-    selected = VOICES.get(voice.strip(), "ar-SA-HamedNeural")
+    v = voice.strip()
+    selected = VOICES.get(v, v if (v.startswith("ar-") and v.endswith("Neural")) else "ar-SA-HamedNeural")
     try:
         communicate = edge_tts.Communicate(text=text.strip(), voice=selected)
         buf = io.BytesIO()
